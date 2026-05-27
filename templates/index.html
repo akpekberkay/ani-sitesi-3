@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Anı Sitesi</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #fafafa;
+    text-align: center;
+}
+
+.post {
+    background: white;
+    width: 400px;
+    margin: 20px auto;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.post img {
+    width: 100%;
+    border-radius: 10px;
+}
+
+.delete {
+    color: red;
+    text-decoration: none;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Sevgilimle Anılar 💖</h1>
+
+<p>Hoş geldin {{ user }}</p>
+
+<a href="/upload">Fotoğraf Yükle 📸</a> |
+<a href="/logout">Çıkış</a>
+
+<hr>
+
+{% set last_date = "" %}
+
+{% for post in posts %}
+
+{% set post_date = post[4][:7] %}
+
+{% if post_date != last_date %}
+    <h2>📅 {{ post_date }}</h2>
+    {% set last_date = post_date %}
+{% endif %}
+
+<div class="post">
+
+    <b>{{ post[1] }}</b><br><br>
+
+    <img src="/static/uploads/{{ post[2] }}">
+
+    <p>{{ post[3] }}</p>
+
+    <a class="delete" href="/delete/{{ post[0] }}">Sil 🗑</a>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
